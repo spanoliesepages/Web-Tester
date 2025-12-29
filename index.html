@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Web - Premium Code Editor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        header p {
+            font-size: 1.2em;
+            font-weight: 300;
+            margin-top: 10px;
+        }
+        .container {
+            display: flex;
+            flex: 1;
+            padding: 20px;
+            gap: 20px;
+        }
+        .editor {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        .editor h3 {
+            margin-bottom: 15px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+        }
+        .editor h3::before {
+            content: '📝';
+            margin-right: 10px;
+        }
+        textarea {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: none;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+        textarea:focus {
+            outline: none;
+            box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+        button {
+            align-self: flex-start;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 15px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+        .preview {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        .preview h3 {
+            margin-bottom: 15px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+        }
+        .preview h3::before {
+            content: '👁️';
+            margin-right: 10px;
+        }
+        iframe {
+            flex: 1;
+            border: none;
+            border-radius: 10px;
+            background: white;
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Test Web</h1>
+        <p>Premium Unified HTML, CSS, JS Editor</p>
+    </header>
+    <div class="container">
+        <div class="editor">
+            <h3>Enter Your Full Code (HTML + CSS + JS)</h3>
+            <textarea id="code" placeholder="Paste or type your complete HTML code here (include &lt;style&gt; and &lt;script&gt; tags)...">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello, Premium Test Web!</h1>
+    <p>This is a unified code example.</p>
+    <button onclick="alert('JS is working!')">Click Me</button>
+    <script>
+        console.log('JavaScript loaded successfully!');
+    </script>
+</body>
+</html>
+            </textarea>
+            <button onclick="runCode()">Run Code</button>
+        </div>
+        <div class="preview">
+            <h3>Live Preview</h3>
+            <iframe id="preview-frame"></iframe>
+        </div>
+    </div>
+    <script>
+        function runCode() {
+            const code = document.getElementById('code').value;
+            const frame = document.getElementById('preview-frame');
+            const doc = frame.contentDocument || frame.contentWindow.document;
+            
+            doc.open();
+            doc.write(code);
+            doc.close();
+        }
+        
+        // Run initial code on load
+        window.onload = runCode;
+    </script>
+</body>
+</html>
